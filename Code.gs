@@ -45,7 +45,7 @@ function sendWeeklyEmail() {
     let summaryTable =
         `<h2>Work Orders pushed to Inventory in the last week</h2>
     <table border="1" cellpadding="6" cellspacing="0">
-    <tr>
+    <tr style="background:#f2f2f2;">
       <th>Work Order Report Link</th>
       <th>Operator</th>
       <th>Email</th>
@@ -71,22 +71,22 @@ function sendWeeklyEmail() {
         let w = workOrders[i];
         summaryTable +=
             `<tr>
-      <th><a href="https://script.google.com/a/macros/growtown.ca/s/AKfycbzqilQMz4iWbTdVFiqWw0Sh8v3Pn16gL9kZfBttkvgqCoq7WHX3gwOSMz6QF2geOI1C_A/exec?paramKey=${w[0]}">${w[0]}</th>
-      <th>${w[1]}</th>
-      <th>${w[2]}</th>
-      <th>${getTimeStamp(w[3])}</th>
-      <th>${w[4]}</th>
-      <th>${w[5]}</th>
-      <th>${w[6]}</th>
-      <th>${w[7]}</th>
-      <th>${w[8]}</th>
-      <th>${w[9]}</th>
-      <th>${w[10]}</th>
-      <th>${w[11]}</th>
-      <th>${w[12]}</th>
-      <th>${w[13]}</th>
-      <th>${w[14]}</th>
-      <th>${w[15]}</th>
+      <td><a href="https://script.google.com/a/macros/growtown.ca/s/AKfycbzqilQMz4iWbTdVFiqWw0Sh8v3Pn16gL9kZfBttkvgqCoq7WHX3gwOSMz6QF2geOI1C_A/exec?paramKey=${w[0]}">${w[0]}</td>
+      <td>${w[1]}</td>
+      <td>${w[2]}</td>
+      <td>${getTimeStamp(w[3])}</td>
+      <td>${w[4]}</td>
+      <td>${w[5]}</td>
+      <td>${w[6]}</td>
+      <td>${w[7]}</td>
+      <td>${w[8]}</td>
+      <td>${w[9]}</td>
+      <td>${w[10]}</td>
+      <td>${w[11]}</td>
+      <td>${w[12]}</td>
+      <td>${w[13]}</td>
+      <td>${w[14]}</td>
+      <td>${w[15]}</td>
     </tr>`
     }
 
@@ -104,6 +104,7 @@ function sendWeeklyEmail() {
     const formatLastWeek = Utilities.formatDate(lastWeek, timeZone, "yyyy-MM-dd");
 
     recipients = `${EMAILS.Dev}, ${EMAILS.QA}, ${EMAILS.QC}, ${EMAILS.CEO}`;
+    testRecipient = "bella@growtown.ca";
     GmailApp.sendEmail(recipients, "Work Orders from the last week: " + formatLastWeek + " - " + formatToday, "", { htmlBody: summaryTable });
 }
 
